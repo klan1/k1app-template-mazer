@@ -46,11 +46,11 @@ class body extends html_body {
         /**
          * HTML BODY
          */
-        $this->append_child_head(new script(TPL_URL . "assets/static/js/initTheme.js"));
-
-        $this->append_child_tail(new script(TPL_URL . "assets/static/js/components/dark.js"));
-        $this->append_child_tail(new script(TPL_URL . "assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"));
-        $this->append_child_tail(new script(TPL_URL . "assets/compiled/js/app.js"));
+        // [Klan1-Developer IA] Replaced manual asset calls with asset_manager
+        \k1lib\html\asset_manager::enqueue('mazer', 'static/js/initTheme.js', 'body');
+        \k1lib\html\asset_manager::enqueue('mazer', 'static/js/components/dark.js', 'body');
+        \k1lib\html\asset_manager::enqueue('mazer', 'extensions/perfect-scrollbar/perfect-scrollbar.min.js', 'body');
+        \k1lib\html\asset_manager::enqueue('mazer', 'compiled/js/app.js', 'body');
     }
 
     /**

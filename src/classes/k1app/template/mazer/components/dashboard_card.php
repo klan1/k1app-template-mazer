@@ -66,8 +66,8 @@ class dashboard_card extends div {
      */
     function __construct($icon, $color, $message, $value) {
         parent::__construct('card');
-        tag_catalog::get_by_index(1)->head()->link_css(TPL_URL . "assets/compiled/css/iconly.css")
-                ->set_attrib('crossorigin', true);
+        // [Klan1-Developer IA] Replaced manual asset call with asset_manager
+        \k1lib\html\asset_manager::enqueue('mazer', 'compiled/css/iconly.css', 'head');
 
         $this->body = $this->append_div('card-body px-4 py-4-5')->append_div('row');
         $this->icon = $this->body

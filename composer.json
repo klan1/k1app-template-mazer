@@ -20,7 +20,10 @@
     "autoload": {
         "psr-4": {
             "k1app\\template\\mazer\\": "src/classes/k1app/template/mazer/"
-        }
+        },
+        "files": [
+            "src/asset_boot.php"
+        ]
     },
     "scripts": {
         "examples": [

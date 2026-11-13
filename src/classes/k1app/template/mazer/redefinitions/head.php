@@ -49,10 +49,9 @@ class head extends html_head {
         $canonical = new link(K1APP_BASE_URL, 'canonical', null);
         $this->append_child_head($canonical);
 
-        $this->link_css(TPL_URL . "assets/compiled/css/app.css")
-                ->set_attrib('crossorigin', true);
-        $this->link_css(TPL_URL . "assets/compiled/css/app-dark.css")
-                ->set_attrib('crossorigin', true);
+        // [Klan1-Developer IA] Replaced manual asset calls with asset_manager
+        \k1lib\html\asset_manager::enqueue('mazer', 'compiled/css/app.css', 'head');
+        \k1lib\html\asset_manager::enqueue('mazer', 'compiled/css/app-dark.css', 'head');
 
         $this->favico = new link('/favico.png', 'icon', 'image/x-icon');
         $this->shortcut_icon = new link('/favico.png', 'shortcut icon', 'image/png');
